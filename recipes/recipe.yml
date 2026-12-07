@@ -13,22 +13,15 @@ modules:
       - source: system
         destination: /
 
- - type: dnf
+  - type: dnf
     repos:
       files:
         - https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
-
     install:
       packages:
-        # Navegador
         - brave-browser
-
-        # Essenciais e extensões do GNOME (via repositório Fedora)
         - gnome-tweaks
         - gnome-shell-extension-appindicator
-        - gnome-shell-extension-blur-my-shell
-
-        # Steam e bibliotecas 32-bit / Vulkan essenciais para jogos e Proton
         - steam
         - gamemode
         - mangohud
@@ -38,10 +31,7 @@ modules:
         - mesa-vulkan-drivers
         - mesa-vulkan-drivers.i686
         - mesa-dri-drivers.i686
-
-        # Utilitários de sistema
         - fastfetch
-
     remove:
       packages:
         - gnome-software
@@ -52,26 +42,15 @@ modules:
         - htop
         - nvtop
 
-  # Extensões instaladas direto do extensions.gnome.org
-  - type: gnome-extensions
-    install:
-      - 7364 # Fresh Web Wallpapers
-      - 5964 # Quick Settings Audio Devices Hider
-      - 8254 # Bazaar Companion
-
-  # Tema de boot Plymouth, initramfs e ativação do dconf
   - type: script
     snippets:
       - "plymouth-set-default-theme spinner"
       - "KERNEL_VERSION=$(ls /usr/lib/modules | head -n 1) && dracut --no-hostonly --kver \"$KERNEL_VERSION\" --reproducible --zstd -v --add ostree -f \"/usr/lib/modules/$KERNEL_VERSION/initramfs.img\""
-      - "dconf update"
 
-  # Ativa o Homebrew no sistema
   - type: brew
     nofile-limits: true
     brew-analytics: false
 
-  # Flatpaks instalados automaticamente no primeiro boot
   - type: default-flatpaks
     configurations:
       - notify: true
